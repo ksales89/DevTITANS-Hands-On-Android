@@ -29,7 +29,7 @@ fun PlainTextApp(
 ) {
     NavHost(
         navController = appState.navController,
-        startDestination = Screen.Hello("DevTITANS"),
+        startDestination = Screen.Login,
     )
     {
         composable<Screen.Hello>{
@@ -38,8 +38,12 @@ fun PlainTextApp(
         }
         composable<Screen.Login>{
             Login_screen(
-                navigateToSettings = {},
-                navigateToList = {}
+                navigateToSettings = {
+                    appState.navigateToPreferences()
+                },
+                navigateToList = {
+                    appState.navigateToList()
+                },
             )
         }
         composable<Screen.EditList>(
@@ -51,6 +55,10 @@ fun PlainTextApp(
                 navigateBack = {},
                 savePassword = { password -> Unit }
             )
+        }
+        // NOVA ROTA PARA PREFERÊNCIAS
+        composable<Screen.Preferences> {
+            SettingsScreen(navController = appState.navController)
         }
     }
 }
